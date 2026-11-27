@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- A 1200×630 link-preview image for a portfolio, in two languages from one file.
+     Render with render-og.sh (?sv for the Swedish one). Look at both renders before shipping:
+     nothing may cover the headline. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,900,100,1;1,9..144,900,100,1&family=Space+Mono:wght@700&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html, body { width: 1200px; height: 630px; overflow: hidden }
+  .frame { position: relative; width: 1200px; height: 630px; padding: 54px 64px; color: #1a0a2a;
+    background: radial-gradient(520px 420px at 92% 8%, #ffe27a, transparent 70%),
+                radial-gradient(600px 500px at 0% 110%, rgba(178,61,255,.85), transparent 70%),
+                linear-gradient(118deg, #ffb13d 0%, #ff7a3d 30%, #ff3d8b 64%, #b23dff 100%) }
+  .name { font: 700 16px 'Space Mono', monospace; letter-spacing: .2em }
+  h1 { margin-top: 70px; font: 900 78px/.98 Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    letter-spacing: -.02em; color: #fff8ec; text-shadow: 0 5px 0 rgba(26,10,42,.9) }
+  h1 em { color: #1a0a2a; text-shadow: none }
+  html[lang=sv] h1 { font-size: 64px; margin-top: 84px }        /* longer words: smaller, same line count */
+  .chips { display: flex; gap: 10px; margin-top: 30px }
+  .chips span { font: 700 15px 'Space Mono', monospace; text-transform: uppercase; padding: 8px 14px;
+    border-radius: 999px; border: 2px solid #1a0a2a; background: #fff8ec; box-shadow: 3px 3px 0 #1a0a2a }
+  .chips span:nth-child(2) { background: #ffd23f } .chips span:nth-child(3) { background: #7cf0e2 }
+  .url { position: absolute; left: 64px; bottom: 46px; font: 700 18px 'Space Mono', monospace; color: #fff8ec }
+  .say { position: absolute; right: 40px; top: 210px; padding: 14px 18px; border-radius: 22px 22px 22px 4px;
+    background: #fff8ec; border: 3px solid #1a0a2a; box-shadow: 5px 5px 0 #1a0a2a; font: 800 22px/1.15 system-ui }
+</style>
+</head>
+<body>
+<div class="frame">
+  <p class="name">YOUR NAME · YOUR CITY</p>
+  <h1 data-en="Hi, I'm Juan.<br>I design and build,<br><em>at the same time.</em>"
+      data-sv="Hej, jag heter Juan.<br>Jag designar och bygger,<br><em>på samma gång.</em>"></h1>
+  <div class="chips" data-en="<span>Design Engineer</span><span>Creative Technologist</span><span>Product Designer</span>"
+       data-sv="<span>Design Engineer</span><span>Kreativ teknolog</span><span>Produktdesigner</span>"></div>
+  <p class="url" data-en="example.com" data-sv="example.com/sv"></p>
+  <p class="say" data-en="He builds it.<br>I supervise." data-sv="Han bygger.<br>Jag övervakar."></p>
+  <!-- add your mascot as an <img> at the bottom right -->
+</div>
+<script>
+  const lang = location.search.includes('sv') ? 'sv' : 'en';
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-en]')) el.innerHTML = el.getAttribute('data-' + lang);
+</script>
+</body>
+</html>

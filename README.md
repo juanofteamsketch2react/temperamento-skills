@@ -17,6 +17,7 @@ Each folder in `skills/` has a `SKILL.md` (frontmatter + method + gotchas) and, 
 | `manual-as-you-build` | The one-pager and a thorough user manual, written with the app |
 | `real-hardware-first` | Real devices and hosts, never only simulators; beta testers before every release |
 | `ship-it-app-store` | Preview videos, TestFlight notes, one-pagers |
+| `portfolio-with-a-pulse` | A portfolio that gets you hired: positioning from the CV, case studies, two languages, share images, a mascot that takes messages |
 | `house-rules` | House rules for CLAUDE.md / AGENTS.md |
 
 ## Install
