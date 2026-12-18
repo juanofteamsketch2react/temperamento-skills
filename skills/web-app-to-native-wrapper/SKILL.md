@@ -27,6 +27,16 @@ Loading `index.html` with `loadFileURL` gives the page a `file://` origin. ES mo
 6. **Console bridge in DEBUG**: patch `console.log/warn/error` + `error`/`unhandledrejection` listeners to post to a `log` message handler and print with `os_log`. You now see page errors in Xcode / `xcrun simctl spawn booted log stream`.
 7. **Project**: generate with XcodeGen (`project.yml`), add `Web/` as a *folder reference* (blue folder) so the tree is copied as-is.
 
+## Hybrid: 3D page inside, native UI around it
+
+For a 3D shop or world, keep the scene in the WKWebView and build all 2D UI natively (SwiftUI, Liquid Glass): top bar, section dock, search, saved list, settings, a card that slides up over the scene. Text, lists and sheets then follow Dynamic Type, VoiceOver and the system look for free.
+
+- One message handler (`webkit.messageHandlers.pb`) carries `{t:'view'|'shelf'|'app'|'close'|'search'...}` from page to app; the app calls `window.pb.nav/step/openId/close/...` back with `evaluateJavaScript`. In the page, a `NATIVE` flag makes this inert on the website.
+- The sync script vendors three.js and Draco, strips analytics, and **bundles small assets** (icons at 200 px) because the live host answers a burst of requests with 429. Live fetches go through a small gate with retry.
+- Keep data live from the website (`shop.json`, detail bundles) so restocks reach installed apps without an update; on foreground or every 30 minutes compare the `built` stamp and show a "Fresh boxes just came in" pill.
+- Mac Catalyst uses the same web view. Test copies share UserDefaults with the user's own running copy: launch with `open -n` and kill by PID, never quit the app by name.
+- Debug flags (`-view`, `-app <id>`, `-sheet search`, `-ask "<q>"`, `-mute YES`) reproduce any state without tapping.
+
 ## Gotchas
 
 - `AVAudioSession` is iOS-only behaviour; on Mac Catalyst some session calls can hang. Guard with `#if !targetEnvironment(macCatalyst)`.
